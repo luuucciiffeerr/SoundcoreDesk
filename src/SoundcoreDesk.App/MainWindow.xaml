@@ -1,0 +1,644 @@
+<Window x:Class="SoundcoreDesk.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="SoundcoreDesk" Icon="app.ico"
+        Width="1020" Height="840" MinWidth="880" MinHeight="620"
+        WindowStyle="None" ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        FontFamily="{StaticResource UiFont}"
+        Foreground="{StaticResource TextBrush}"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Title bar -->
+            <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
+                    <Border Width="26" Height="26" CornerRadius="8" Background="{StaticResource AccentSoftBrush}"
+                            BorderBrush="{StaticResource AccentBrush}" BorderThickness="1">
+                        <Path Data="M4,17 L4,11 M9,17 L9,7 M14,17 L14,13" Stroke="{StaticResource AccentBrush}"
+                              StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" Margin="13,0,0,0" />
+                    </Border>
+                    <TextBlock Text="SoundcoreDesk" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    <Border x:Name="StatusPill" Background="#181C24" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
+                            CornerRadius="9" Padding="9,3" Margin="14,0,0,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{StaticResource FaintBrush}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="StatusText" Text="Disconnected" FontSize="11.5" Margin="6,0,0,0"
+                                       Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <Button x:Name="MinimizeButton" Style="{StaticResource ChromeButton}" Content="&#xE921;" Click="Minimize_Click" />
+                    <Button x:Name="CloseButton" Style="{StaticResource CloseChromeButton}" Content="&#xE8BB;" Click="Close_Click" Margin="2,0,0,0" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Content -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="224" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Rail -->
+                <Border Grid.Column="0" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,1,0" Background="#0A0C0F">
+                    <Grid Margin="14,10,14,14">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Style="{StaticResource Card}" Padding="14" Background="{StaticResource SurfaceBrush}">
+                            <StackPanel>
+                                <TextBlock x:Name="RailDeviceName" Text="No device" Style="{StaticResource H2}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock x:Name="RailDeviceMac" Text="--" Style="{StaticResource Mono}" Margin="0,3,0,12" />
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Left" Style="{StaticResource Faint}" />
+                                    <TextBlock x:Name="RailBatLeft" Grid.Column="1" Text="--" Style="{StaticResource Faint}" />
+                                </Grid>
+                                <ProgressBar x:Name="RailBarLeft" Style="{StaticResource LevelBar}" Maximum="100" Value="0" Margin="0,4,0,8" />
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Right" Style="{StaticResource Faint}" />
+                                    <TextBlock x:Name="RailBatRight" Grid.Column="1" Text="--" Style="{StaticResource Faint}" />
+                                </Grid>
+                                <ProgressBar x:Name="RailBarRight" Style="{StaticResource LevelBar}" Maximum="100" Value="0" Margin="0,4,0,8" />
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Case" Style="{StaticResource Faint}" />
+                                    <TextBlock x:Name="RailBatCase" Grid.Column="1" Text="--" Style="{StaticResource Faint}" />
+                                </Grid>
+                                <ProgressBar x:Name="RailBarCase" Style="{StaticResource LevelBar}" Maximum="100" Value="0" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Grid.Row="1" Margin="0,14,0,0">
+                            <RadioButton x:Name="NavSound" Style="{StaticResource NavButton}" GroupName="Nav" Content="Sound" IsChecked="True" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavControls" Style="{StaticResource NavButton}" GroupName="Nav" Content="Controls" Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavDevice" Style="{StaticResource NavButton}" GroupName="Nav" Content="Device" Checked="Nav_Checked" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3">
+                            <Button x:Name="ConnectButton" Style="{StaticResource PrimaryButton}" Content="Connect" Click="Connect_Click" Margin="0,0,0,8" />
+                            <Button x:Name="RailDisconnectButton" Style="{StaticResource GhostButton}" Content="Disconnect" Click="Disconnect_Click" Margin="0,0,0,8" Visibility="Collapsed" />
+                            <TextBlock Text="Unofficial client - not affiliated with Anker" Style="{StaticResource Faint}"
+                                       TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Pages -->
+                <Grid Grid.Column="1" Margin="26,18,26,20">
+
+                    <!-- SOUND -->
+                    <ScrollViewer x:Name="SoundPage" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,0,0,18">
+                            <TextBlock Text="Sound" Style="{StaticResource H1}" />
+                            <TextBlock Text="Noise cancelling and equalizer, applied instantly to the earbuds."
+                                       Style="{StaticResource Body}" Margin="0,4,0,16" />
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Noise cancelling" Style="{StaticResource H2}" />
+                                        </StackPanel>
+                                        <TextBlock x:Name="AmbientSummary" Text="" Style="{StaticResource Faint}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <Grid Margin="0,14,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <RadioButton x:Name="ModeAnc" Grid.Column="0" Style="{StaticResource ModeTile}" GroupName="Ambient" Checked="Ambient_Checked">
+                                            <StackPanel>
+                                                <TextBlock Text="Noise cancelling" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                                <TextBlock Text="Block the world out" Style="{StaticResource Faint}" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                        </RadioButton>
+                                        <RadioButton x:Name="ModeTransparency" Grid.Column="1" Style="{StaticResource ModeTile}" GroupName="Ambient" Checked="Ambient_Checked">
+                                            <StackPanel>
+                                                <TextBlock Text="Transparency" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                                <TextBlock Text="Hear your surroundings" Style="{StaticResource Faint}" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                        </RadioButton>
+                                        <RadioButton x:Name="ModeNormal" Grid.Column="2" Style="{StaticResource ModeTile}" GroupName="Ambient" Checked="Ambient_Checked" Margin="0">
+                                            <StackPanel>
+                                                <TextBlock Text="Normal" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                                <TextBlock Text="No processing" Style="{StaticResource Faint}" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                        </RadioButton>
+                                    </Grid>
+
+                                    <!-- ANC options -->
+                                    <StackPanel x:Name="AncOptions" Margin="0,16,0,0">
+                                        <TextBlock Text="CANCELLING MODE" Style="{StaticResource Faint}" Margin="0,0,0,9" />
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="ModeAdaptive" Style="{StaticResource Chip}" Content="Adaptive" GroupName="NcMode" Checked="NcMode_Checked" />
+                                            <RadioButton x:Name="ModeManual" Style="{StaticResource Chip}" Content="Manual" GroupName="NcMode" Checked="NcMode_Checked" />
+                                            <RadioButton x:Name="ModeTransport" Style="{StaticResource Chip}" Content="Transport" GroupName="NcMode" Checked="NcMode_Checked" />
+                                        </StackPanel>
+
+                                        <Grid Margin="0,12,0,0">
+                                            <StackPanel x:Name="AdaptivePanel" Visibility="Collapsed">
+                                                <Grid>
+                                                    <TextBlock Text="Cancelling strength" Style="{StaticResource Body}" />
+                                                    <TextBlock x:Name="AdaptiveValue" Text="3" Style="{StaticResource Strong}" HorizontalAlignment="Right" />
+                                                </Grid>
+                                                <Slider x:Name="AdaptiveSlider" Style="{StaticResource SliderHorizontal}" Minimum="0" Maximum="5"
+                                                        IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="AncLevel_ValueChanged" Margin="0,4,0,0" />
+                                                <Grid Margin="0,8,0,0">
+                                                    <StackPanel>
+                                                        <TextBlock Text="Environment detection" Style="{StaticResource Strong}" />
+                                                        <TextBlock Text="Adapts cancelling to your surroundings automatically" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                                                    </StackPanel>
+                                                    <CheckBox x:Name="EnvironmentSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <StackPanel x:Name="ManualPanel" Visibility="Collapsed">
+                                                <Grid>
+                                                    <TextBlock Text="Cancelling strength" Style="{StaticResource Body}" />
+                                                    <TextBlock x:Name="ManualValue" Text="3" Style="{StaticResource Strong}" HorizontalAlignment="Right" />
+                                                </Grid>
+                                                <Slider x:Name="ManualSlider" Style="{StaticResource SliderHorizontal}" Minimum="0" Maximum="5"
+                                                        IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="AncLevel_ValueChanged" Margin="0,4,0,0" />
+                                            </StackPanel>
+
+                                            <StackPanel x:Name="TransportPanel" Visibility="Collapsed">
+                                                <TextBlock Text="Journey type" Style="{StaticResource Body}" Margin="0,0,0,8" />
+                                                <StackPanel Orientation="Horizontal">
+                                                    <RadioButton x:Name="TpPlane" Style="{StaticResource Chip}" Content="Plane" GroupName="Transport" Checked="Transport_Checked" />
+                                                    <RadioButton x:Name="TpTrain" Style="{StaticResource Chip}" Content="Train" GroupName="Transport" Checked="Transport_Checked" />
+                                                    <RadioButton x:Name="TpBus" Style="{StaticResource Chip}" Content="Bus" GroupName="Transport" Checked="Transport_Checked" />
+                                                    <RadioButton x:Name="TpCar" Style="{StaticResource Chip}" Content="Car" GroupName="Transport" Checked="Transport_Checked" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid Margin="0,14,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="Wind noise reduction" Style="{StaticResource Strong}" />
+                                                <TextBlock x:Name="WindNoiseHint" Text="Softens wind hits against the microphones" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="WindNoiseSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <!-- Transparency options -->
+                                    <StackPanel x:Name="TransparencyOptions" Margin="0,18,0,0" Visibility="Collapsed">
+                                        <Grid>
+                                            <StackPanel>
+                                                <TextBlock Text="Vocal mode" Style="{StaticResource Strong}" />
+                                                <TextBlock Text="Focuses on speech instead of the whole room" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="VocalSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <Grid Margin="0,16,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="Wind noise reduction" Style="{StaticResource Strong}" />
+                                                <TextBlock Text="Softens wind hits against the microphones" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="WindNoiseSwitchTransparency" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                                <StackPanel>
+                                    <Grid>
+                                        <TextBlock Text="Equalizer" Style="{StaticResource H2}" />
+                                        <TextBlock x:Name="EqProfileName" Text="--" Style="{StaticResource Faint}"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,74,0" />
+                                        <Button x:Name="FlattenButton" Content="Reset" Style="{StaticResource GhostButton}"
+                                                HorizontalAlignment="Right" Padding="12,3" FontSize="11.5" Click="Flatten_Click" />
+                                    </Grid>
+
+                                    <ListBox x:Name="PresetList" Style="{StaticResource PresetChips}" DisplayMemberPath="Name"
+                                             SelectionChanged="PresetList_SelectionChanged" Margin="0,12,0,0" MaxHeight="132">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                    </ListBox>
+
+                                    <Grid Margin="0,10,0,0">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Grid.Column="0" Margin="0,0,0,0">
+                                                            <TextBlock x:Name="EqVal0" Text="0.0" FontSize="11.5" HorizontalAlignment="Center"
+                                                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" />
+                                                            <Slider x:Name="Eq0" Style="{StaticResource SliderVertical}" Height="104"
+                                                                    Minimum="-6" Maximum="6" SmallChange="0.1" LargeChange="0.5"
+                                                                    IsSnapToTickEnabled="True" TickFrequency="0.1" Tag="0"
+                                                                    ValueChanged="EqSlider_ValueChanged" />
+                                                            <TextBlock Text="100" Style="{StaticResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                                            <TextBlock x:Name="EqVal1" Text="0.0" FontSize="11.5" HorizontalAlignment="Center"
+                                                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" />
+                                                            <Slider x:Name="Eq1" Style="{StaticResource SliderVertical}" Height="104"
+                                                                    Minimum="-6" Maximum="6" SmallChange="0.1" LargeChange="0.5"
+                                                                    IsSnapToTickEnabled="True" TickFrequency="0.1" Tag="1"
+                                                                    ValueChanged="EqSlider_ValueChanged" />
+                                                            <TextBlock Text="200" Style="{StaticResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="2" Margin="6,0,0,0">
+                                                            <TextBlock x:Name="EqVal2" Text="0.0" FontSize="11.5" HorizontalAlignment="Center"
+                                                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" />
+                                                            <Slider x:Name="Eq2" Style="{StaticResource SliderVertical}" Height="104"
+                                                                    Minimum="-6" Maximum="6" SmallChange="0.1" LargeChange="0.5"
+                                                                    IsSnapToTickEnabled="True" TickFrequency="0.1" Tag="2"
+                                                                    ValueChanged="EqSlider_ValueChanged" />
+                                                            <TextBlock Text="400" Style="{StaticResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="3" Margin="6,0,0,0">
+                                                            <TextBlock x:Name="EqVal3" Text="0.0" FontSize="11.5" HorizontalAlignment="Center"
+                                                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" />
+                                                            <Slider x:Name="Eq3" Style="{StaticResource SliderVertical}" Height="104"
+                                                                    Minimum="-6" Maximum="6" SmallChange="0.1" LargeChange="0.5"
+                                                                    IsSnapToTickEnabled="True" TickFrequency="0.1" Tag="3"
+                                                                    ValueChanged="EqSlider_ValueChanged" />
+                                                            <TextBlock Text="800" Style="{StaticResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="4" Margin="6,0,0,0">
+                                                            <TextBlock x:Name="EqVal4" Text="0.0" FontSize="11.5" HorizontalAlignment="Center"
+                                                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" />
+                                                            <Slider x:Name="Eq4" Style="{StaticResource SliderVertical}" Height="104"
+                                                                    Minimum="-6" Maximum="6" SmallChange="0.1" LargeChange="0.5"
+                                                                    IsSnapToTickEnabled="True" TickFrequency="0.1" Tag="4"
+                                                                    ValueChanged="EqSlider_ValueChanged" />
+                                                            <TextBlock Text="1.6k" Style="{StaticResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="5" Margin="6,0,0,0">
+                                                            <TextBlock x:Name="EqVal5" Text="0.0" FontSize="11.5" HorizontalAlignment="Center"
+                                                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" />
+                                                            <Slider x:Name="Eq5" Style="{StaticResource SliderVertical}" Height="104"
+                                                                    Minimum="-6" Maximum="6" SmallChange="0.1" LargeChange="0.5"
+                                                                    IsSnapToTickEnabled="True" TickFrequency="0.1" Tag="5"
+                                                                    ValueChanged="EqSlider_ValueChanged" />
+                                                            <TextBlock Text="3.2k" Style="{StaticResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="6" Margin="6,0,0,0">
+                                                            <TextBlock x:Name="EqVal6" Text="0.0" FontSize="11.5" HorizontalAlignment="Center"
+                                                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" />
+                                                            <Slider x:Name="Eq6" Style="{StaticResource SliderVertical}" Height="104"
+                                                                    Minimum="-6" Maximum="6" SmallChange="0.1" LargeChange="0.5"
+                                                                    IsSnapToTickEnabled="True" TickFrequency="0.1" Tag="6"
+                                                                    ValueChanged="EqSlider_ValueChanged" />
+                                                            <TextBlock Text="6.4k" Style="{StaticResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="7" Margin="6,0,0,0">
+                                                            <TextBlock x:Name="EqVal7" Text="0.0" FontSize="11.5" HorizontalAlignment="Center"
+                                                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" />
+                                                            <Slider x:Name="Eq7" Style="{StaticResource SliderVertical}" Height="104"
+                                                                    Minimum="-6" Maximum="6" SmallChange="0.1" LargeChange="0.5"
+                                                                    IsSnapToTickEnabled="True" TickFrequency="0.1" Tag="7"
+                                                                    ValueChanged="EqSlider_ValueChanged" />
+                                                            <TextBlock Text="12.8k" Style="{StaticResource Faint}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- CONTROLS -->
+                    <ScrollViewer x:Name="ControlsPage" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden" Visibility="Collapsed">
+                        <StackPanel Margin="0,0,0,18">
+                            <TextBlock Text="Controls" Style="{StaticResource H1}" />
+                            <TextBlock Text="Everything else the earbuds can do, without the phone app."
+                                       Style="{StaticResource Body}" Margin="0,4,0,16" />
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="Sound features" Style="{StaticResource H2}" />
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Gaming mode" Style="{StaticResource Strong}" />
+                                <TextBlock Text="Lowers latency for games at the cost of range" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="GamingSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="3D surround sound" Style="{StaticResource Strong}" />
+                                <TextBlock Text="Widens the stereo image" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="SurroundSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="LDAC" Style="{StaticResource Strong}" />
+                                <TextBlock Text="High bitrate codec, uses more battery" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="LdacSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Auto play / pause" Style="{StaticResource Strong}" />
+                                <TextBlock Text="Pauses when you take an earbud out" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="AutoPlayPauseSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Comfort &amp; feedback" Style="{StaticResource H2}" />
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Touch tone" Style="{StaticResource Strong}" />
+                                <TextBlock Text="Plays a short tone on each tap" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="TouchToneSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Wearing tone" Style="{StaticResource Strong}" />
+                                <TextBlock Text="Chime when the earbuds are inserted" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="WearingToneSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Touch lock" Style="{StaticResource Strong}" />
+                                <TextBlock Text="Ignore touch input entirely" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="TouchLockSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Low battery prompt" Style="{StaticResource Strong}" />
+                                <TextBlock Text="Spoken warning when the battery is low" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="LowBatterySwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid Margin="0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Sound leak compensation" Style="{StaticResource Strong}" />
+                                <TextBlock Text="Adjusts bass if the fit is loose" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <CheckBox x:Name="LeakCompSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" />
+                        </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Power &amp; limits" Style="{StaticResource H2}" />
+
+                                    <TextBlock Text="AUTO POWER OFF" Style="{StaticResource Faint}" Margin="0,14,0,9" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton x:Name="ApoOff" Style="{StaticResource Chip}" Content="Off" GroupName="Apo" Checked="AutoPowerOff_Checked" />
+                                        <RadioButton x:Name="Apo10" Style="{StaticResource Chip}" Content="10 min" GroupName="Apo" Checked="AutoPowerOff_Checked" />
+                                        <RadioButton x:Name="Apo20" Style="{StaticResource Chip}" Content="20 min" GroupName="Apo" Checked="AutoPowerOff_Checked" />
+                                        <RadioButton x:Name="Apo30" Style="{StaticResource Chip}" Content="30 min" GroupName="Apo" Checked="AutoPowerOff_Checked" />
+                                        <RadioButton x:Name="Apo60" Style="{StaticResource Chip}" Content="60 min" GroupName="Apo" Checked="AutoPowerOff_Checked" />
+                                    </StackPanel>
+
+                                    <Grid Margin="0,18,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="Volume limit" Style="{StaticResource Strong}" />
+                                            <TextBlock Text="Caps the maximum output level" Style="{StaticResource Faint}" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                        <CheckBox x:Name="VolumeLimitSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Slider x:Name="VolumeLimitSlider" Style="{StaticResource SliderHorizontal}" Minimum="75" Maximum="100"
+                                                IsSnapToTickEnabled="True" TickFrequency="5" Value="80" ValueChanged="VolumeLimit_ValueChanged" />
+                                        <TextBlock x:Name="VolumeLimitValue" Grid.Column="1" Text="80 dB" Style="{StaticResource Strong}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- DEVICE -->
+                    <ScrollViewer x:Name="DevicePage" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                        <StackPanel Margin="0,0,0,18">
+                            <TextBlock Text="Device" Style="{StaticResource H1}" />
+                            <TextBlock Text="Connection, battery and hardware details." Style="{StaticResource Body}" Margin="0,4,0,16" />
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="Connection" Style="{StaticResource H2}" />
+                                    <Grid Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Name" Style="{StaticResource Faint}" />
+                                        <TextBlock x:Name="InfoName" Grid.Column="1" Text="--" Style="{StaticResource Strong}" />
+                                    </Grid>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Address" Style="{StaticResource Faint}" />
+                                        <TextBlock x:Name="InfoAddress" Grid.Column="1" Text="--" Style="{StaticResource Mono}" />
+                                    </Grid>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Transport" Style="{StaticResource Faint}" />
+                                        <TextBlock x:Name="InfoTransport" Grid.Column="1" Text="--" Style="{StaticResource Mono}" />
+                                    </Grid>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Host earbud" Style="{StaticResource Faint}" />
+                                        <TextBlock x:Name="InfoHost" Grid.Column="1" Text="--" Style="{StaticResource Strong}" />
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                        <Button x:Name="RefreshButton" Content="Refresh" Style="{StaticResource GhostButton}" Click="Refresh_Click" Margin="0,0,8,0" />
+                                        <Button x:Name="DisconnectButton" Content="Disconnect" Style="{StaticResource GhostButton}" Click="Disconnect_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Battery" Style="{StaticResource H2}" />
+                                    <Grid Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                            <TextBlock x:Name="InfoBatLeft" Text="--" FontSize="24" FontWeight="SemiBold" />
+                                            <TextBlock Text="Left" Style="{StaticResource Faint}" Margin="0,2,0,6" />
+                                            <ProgressBar x:Name="InfoBarLeft" Style="{StaticResource LevelBar}" Maximum="100" Value="0" />
+                                            <TextBlock x:Name="InfoChargeLeft" Text="" Style="{StaticResource Faint}" Margin="0,6,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="10,0">
+                                            <TextBlock x:Name="InfoBatRight" Text="--" FontSize="24" FontWeight="SemiBold" />
+                                            <TextBlock Text="Right" Style="{StaticResource Faint}" Margin="0,2,0,6" />
+                                            <ProgressBar x:Name="InfoBarRight" Style="{StaticResource LevelBar}" Maximum="100" Value="0" />
+                                            <TextBlock x:Name="InfoChargeRight" Text="" Style="{StaticResource Faint}" Margin="0,6,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="10,0,0,0">
+                                            <TextBlock x:Name="InfoBatCase" Text="--" FontSize="24" FontWeight="SemiBold" />
+                                            <TextBlock Text="Case" Style="{StaticResource Faint}" Margin="0,2,0,6" />
+                                            <ProgressBar x:Name="InfoBarCase" Style="{StaticResource LevelBar}" Maximum="100" Value="0" />
+                                            <TextBlock Text="" Style="{StaticResource Faint}" Margin="0,6,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Hardware" Style="{StaticResource H2}" />
+                                    <Grid Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Serial number" Style="{StaticResource Faint}" />
+                                        <TextBlock x:Name="InfoSerial" Grid.Column="1" Text="--" Style="{StaticResource Mono}" />
+                                    </Grid>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Firmware" Style="{StaticResource Faint}" />
+                                        <TextBlock x:Name="InfoFirmware" Grid.Column="1" Text="--" Style="{StaticResource Mono}" />
+                                    </Grid>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Multipoint" Style="{StaticResource Faint}" />
+                                        <TextBlock x:Name="InfoMultipoint" Grid.Column="1" Text="--" Style="{StaticResource Strong}" />
+                                    </Grid>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Protocol" Style="{StaticResource Faint}" />
+                                        <TextBlock x:Name="InfoProtocol" Grid.Column="1" Text="--" Style="{StaticResource Mono}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <Grid>
+                                        <TextBlock Text="Packet log" Style="{StaticResource H2}" />
+                                        <Button x:Name="ClearLogButton" Content="Clear" Style="{StaticResource GhostButton}" Padding="10,3"
+                                                HorizontalAlignment="Right" Click="ClearLog_Click" />
+                                    </Grid>
+                                    <TextBox x:Name="LogBox" IsReadOnly="True" Height="150" Margin="0,10,0,0"
+                                             Background="#0C0F13" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
+                                             Foreground="{StaticResource MutedBrush}" FontFamily="{StaticResource MonoFont}"
+                                             FontSize="11" Padding="8" VerticalScrollBarVisibility="Auto"
+                                             TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+build/
+*.user
+.vs/
+*.suo
+release/

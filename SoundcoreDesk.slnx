@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SoundcoreDesk.App/SoundcoreDesk.App.csproj" />
+    <Project Path="src/SoundcoreDesk.Core/SoundcoreDesk.Core.csproj" />
+    <Project Path="src/SoundcoreDesk.Probe/SoundcoreDesk.Probe.csproj" />
+  </Folder>
+</Solution>
